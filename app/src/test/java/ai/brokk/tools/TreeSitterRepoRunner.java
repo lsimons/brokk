@@ -129,12 +129,24 @@ public class TreeSitterRepoRunner {
     }
 
     // Default glob patterns per language, used when stressing an arbitrary directory
+    // Note: include both *.ext and **/*.ext to match files at root and in subdirectories
     private static final Map<String, List<String>> DEFAULT_LANGUAGE_PATTERNS = Map.of(
-            "java", List.of("**/*.java"),
-            "cpp", List.of("**/*.c", "**/*.cc", "**/*.cpp", "**/*.h", "**/*.hpp"),
-            "typescript", List.of("**/*.ts"),
-            "javascript", List.of("**/*.js"),
-            "python", List.of("**/*.py"));
+            "java", List.of("*.java", "**/*.java"),
+            "cpp",
+                    List.of(
+                            "*.c",
+                            "*.cc",
+                            "*.cpp",
+                            "*.h",
+                            "*.hpp",
+                            "**/*.c",
+                            "**/*.cc",
+                            "**/*.cpp",
+                            "**/*.h",
+                            "**/*.hpp"),
+            "typescript", List.of("*.ts", "**/*.ts"),
+            "javascript", List.of("*.js", "**/*.js"),
+            "python", List.of("*.py", "**/*.py"));
 
     private final MemoryMXBean memoryBean = ManagementFactory.getMemoryMXBean();
     private final List<GarbageCollectorMXBean> gcBeans = ManagementFactory.getGarbageCollectorMXBeans();
